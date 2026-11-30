@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>maoday0 • Копирование</title>
+  <style>
+    body {
+      background-color: #111116;
+      color: #EAE6DF;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      border: 1px solid #E5C595;
+      padding: 40px 50px;
+      text-align: center;
+      background: radial-gradient(circle, #1a1824 0%, #111116 100%);
+    }
+    .title {
+      color: #E5C595;
+      letter-spacing: 3px;
+      font-size: 14px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+    .code {
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      color: #48D1CC;
+    }
+    button {
+      background: transparent;
+      border: 1px solid #E5C595;
+      color: #E5C595;
+      padding: 10px 24px;
+      font-size: 14px;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+    button:hover {
+      background: rgba(229, 197, 149, 0.15);
+    }
+    #status {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #a89f91;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">Реферальный код Warframe</div>
+    <div class="code" id="textToCopy">8A78-B774-3AC3</div>
+    <button onclick="copyText()">СКОПИРОВАТЬ ЕЩЁ РАЗ</button>
+    <div id="status">Пробуем скопировать автоматически...</div>
+  </div>
+
+  <script>
+    function copyText() {
+      const text = document.getElementById('textToCopy').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('status').innerText = '✓ Скопировано! Можно вставлять в игру (Ctrl+V)';
+      }).catch(() => {
+        document.getElementById('status').innerText = 'Нажмите на кнопку выше, чтобы скопировать';
+      });
+    }
+    window.onload = copyText;
+  </script>
+</body>
+</html>
